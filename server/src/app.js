@@ -1,0 +1,21 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import authRoutes from './routes/authRoutes.js';
+import projectRoutes from './routes/projectRoutes.js';
+import issueRoutes from './routes/issueRoutes.js';
+import dashboardRoutes from './routes/dashboardRoutes.js';
+import { errorHandler, notFound } from './middleware/validate.js';
+
+const app = express();
+app.use(helmet());
+app.use(cors({ origin: (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((s) => s.trim()) }));
+app.use(express.json({ limit: '32kb' }));
+app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
+app.use('/api/auth', authRoutes);
+app.use('/api/projects', projectRoutes);
+app.use('/api/issues', issueRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use(notFound);
+app.use(errorHandler);
+export default app;
