@@ -67,6 +67,12 @@ See [API documentation](docs/API_DOCUMENTATION.md) for route tables, body shapes
 
 The server suite starts an isolated MongoDB using `mongodb-memory-server`, then tests registration, bcrypt hashing, login/JWT, protected routes, validation, project and issue CRUD, ownership boundaries, filtering, dashboard aggregation, and cascade deletion. It downloads a MongoDB test binary on the first run. Atlas credentials are not required for these tests; a working `MONGODB_URI` is still required to run the application itself. See [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) for the route reference.
 
+## Public demo deployment (Render + MongoDB Atlas)
+
+The repository includes a Render Blueprint in [`render.yaml`](render.yaml) for a Node API and Vite static site. To deploy it, create a MongoDB Atlas free cluster and a Render account, then in Render choose **New → Blueprint** and select this repository. Enter the Atlas connection string as `MONGODB_URI` when prompted; Render generates a JWT secret. The Blueprint sets the API CORS origin and frontend API URL for the service names in the file. If you rename either service, update `CLIENT_URL` and `VITE_API_URL` to the resulting service URLs.
+
+For the Atlas network access list, allow the API service's outbound IP ranges shown under its Render **Connect → Outbound** tab. Do not allow every IP (`0.0.0.0/0`) just to make the demo connect. The frontend service does not need database access. Render's free API service can spin down after inactivity, so the first request may take about a minute; free services are for testing/hobby use, not production. See [MongoDB's free cluster setup](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/) and [Render's Blueprint guide](https://render.com/docs/blueprint-spec), [outbound IP guide](https://render.com/docs/outbound-ip-addresses), and [free instance limitations](https://render.com/docs/free).
+
 ## Code0 experience
 
 Code0 v2.3.4 was used for five documented activities: architecture analysis, issue workflow mapping, authentication review, diagnosis of the missing MongoDB environment setting, and a focused refactoring/code review. OpenRouter and team-graph indexing were used with the user's approval. The Code0 log records prompts, observed outputs, independent checks, and limitations in [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md). The refactor activity produced a recommendation; it did not change source code.

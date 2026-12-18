@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: devflow-api-harsharamm
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://devflow-harsharamm.onrender.com
+
+  - type: web
+    name: devflow-harsharamm
+    runtime: static
+    buildCommand: npm ci && npm run build -w client
+    staticPublishPath: client/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://devflow-api-harsharamm.onrender.com/api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
