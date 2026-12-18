@@ -26,10 +26,9 @@ From the repository root:
 
 ```sh
 npm install
-Copy-Item .env.example .env
 ```
 
-Set `MONGODB_URI` to your Atlas connection string and replace `JWT_SECRET` with a unique random secret of at least 32 characters. Never commit `.env`.
+On Windows PowerShell, make the local environment file with `Copy-Item .env.example .env`. On macOS/Linux use `cp .env.example .env`. Set `MONGODB_URI` to your Atlas connection string and replace `JWT_SECRET` with a unique random secret of at least 32 characters. Never commit `.env`.
 
 ```sh
 npm run dev
@@ -70,7 +69,7 @@ The server suite starts an isolated MongoDB using `mongodb-memory-server`, then 
 
 ## Code0 experience
 
-Code0 v2.3.4 is installed in the workspace-local VS Code extension directory. Open the matching VS Code profile and complete Code0 sign-in/provider setup to run the five requested activities; [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md) records the blocker and contains clearly labeled prompt drafts, not claimed results.
+Code0 v2.3.4 was used for a genuine architecture prompt. The first response was blocked because the workspace was not indexed. OpenRouter is connected; the user approved team-graph indexing, but CodeZero's final Share confirmation still needs to be completed before rerunning the review. [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md) records the exact prompt, actual response, verification, and remaining activities without claiming incomplete reviews as finished.
 
 ## Security notes
 
