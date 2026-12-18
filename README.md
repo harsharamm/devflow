@@ -69,7 +69,7 @@ The server suite starts an isolated MongoDB using `mongodb-memory-server`, then 
 
 ## Code0 experience
 
-Code0 v2.3.4 was used for a genuine architecture prompt. The first response was blocked because the workspace was not indexed. OpenRouter is connected; the user approved team-graph indexing, but CodeZero's final Share confirmation still needs to be completed before rerunning the review. [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md) records the exact prompt, actual response, verification, and remaining activities without claiming incomplete reviews as finished.
+Code0 v2.3.4 was used for five documented activities: architecture analysis, issue workflow mapping, authentication review, diagnosis of the missing MongoDB environment setting, and a focused refactoring/code review. OpenRouter and team-graph indexing were used with the user's approval. The Code0 log records prompts, observed outputs, independent checks, and limitations in [docs/CODE0_USAGE.md](docs/CODE0_USAGE.md). The refactor activity produced a recommendation; it did not change source code.
 
 ## Security notes
 
